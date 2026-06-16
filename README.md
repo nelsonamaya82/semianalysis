@@ -89,18 +89,6 @@ background: #161614;
 
 Token categories: `$bg-*`, `$border*`, `$accent`, `$secondary`, `$text-*`, `$font`, `$fs-*`, `$r-*`, `$sp-*`, `$z-*`.
 
-Nest `@media` rules inside their selector — never at file level:
-
-```scss
-// Correct
-.hero {
-    padding: 100px 52px;
-
-    @media (max-width: 1023px) { padding: 64px 28px; }
-    @media (max-width: 639px)  { padding: 48px 20px; }
-}
-```
-
 ## Custom Post Types
 
 There are two custom post types:

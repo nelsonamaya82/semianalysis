@@ -1,0 +1,76 @@
+// Design tokens — mirrors :root custom properties and theme.json palette/scale.
+// Use these variables within SASS partials only; all runtime styles
+// use var(--*) so the browser can pick up theme.json overrides.
+
+// ── Backgrounds ──
+$bg-base:    #0e0e0d;
+$bg-raised:  #161614;
+$bg-overlay: #1e1e1b;
+$bg-subtle:  #121210;
+
+// ── Borders ──
+$border:     rgba(255, 255, 255, 0.07);
+$border-mid: rgba(255, 255, 255, 0.12);
+$border-hi:  rgba(255, 255, 255, 0.2);
+
+// ── Brand colors ──
+$accent:        #f7b041;
+$accent-dim:    rgba(247, 176, 65, 0.1);
+$accent-border: rgba(247, 176, 65, 0.22);
+$accent-hover:  #f9bc5a;
+$secondary:     #0b86d1;
+$teal:          #2ead8e;
+$coral:         #e06347;
+$purple:        #a78bfa;
+
+// ── Text ──
+$text-primary:   #f0f0ee;
+$text-secondary: #9a9a94;
+$text-muted:     #808080;
+$text-on-accent: #0e0e0d;
+
+// ── Typography ──
+$font: "Outfit", sans-serif;
+
+$fs-xs:       10px;
+$fs-sm:       11px;
+$fs-nav:      14px;
+$fs-body-sm:  13px;
+$fs-body:     14px;
+$fs-body-md:  16px;
+$fs-body-lg:  18px;
+$fs-card-title: 15px;
+$fs-h4:       19px;
+$fs-h3:       22px;
+$fs-h2:       28px;
+$fs-h1:       38px;
+$fs-hero:     62px;
+$fs-stat:     28px;
+
+// ── Radii ──
+$r-xs:  3px;
+$r-sm:  5px;
+$r-md:  8px;
+$r-lg:  12px;
+$r-xl:  18px;
+$r-2xl: 24px;
+
+// ── Spacing ──
+$sp-1:   4px;
+$sp-2:   8px;
+$sp-3:  12px;
+$sp-4:  16px;
+$sp-5:  20px;
+$sp-6:  24px;
+$sp-8:  32px;
+$sp-10: 40px;
+$sp-12: 48px;
+$sp-16: 64px;
+
+// ── Z-index ──
+$z-nav:      100;
+$z-megamenu: 200;
+
+// ── Blur ──
+$blur-nav:      12px;
+$blur-megamenu: 16px;

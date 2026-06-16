@@ -1,0 +1,256 @@
+@use "../tokens" as *;
+
+// ── Megamenu ──
+.nav-dropdown {
+	display: none;
+	position: fixed;
+	top: 76px;
+	left: 0;
+	right: 0;
+	background: rgba(18, 18, 16, 0.99);
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	backdrop-filter: blur(#{$blur-megamenu});
+	-webkit-backdrop-filter: blur(#{$blur-megamenu});
+	padding: 28px 52px;
+	z-index: var(--z-megamenu);
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+	justify-content: center;
+}
+
+.nav-dropdown-cols {
+	display: flex;
+	gap: 52px;
+}
+
+.nav-dropdown-col {
+	min-width: 140px;
+}
+
+.nav-dropdown-label {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	color: var(--text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.09em;
+	padding: 0 0 8px;
+	display: block;
+	border-bottom: 1px solid var(--border);
+	margin-bottom: 6px;
+}
+
+.nav-dropdown a {
+	display: block;
+	font-size: var(--fs-nav);
+	font-weight: 400;
+	color: var(--text-secondary);
+	padding: 6px 8px;
+	border-radius: var(--r-sm);
+	transition: background 0.1s, color 0.1s;
+
+	&:hover {
+		background: var(--bg-overlay);
+		color: var(--text-primary);
+	}
+}
+
+nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 52px;
+	height: 76px;
+	border-bottom: 1px solid var(--border);
+	background: rgba(14, 14, 13, 0.92);
+	backdrop-filter: blur(#{$blur-nav});
+	-webkit-backdrop-filter: blur(#{$blur-nav});
+	position: sticky;
+	top: 0;
+	z-index: var(--z-nav);
+	transition: box-shadow 0.2s;
+
+	&.nav-scrolled {
+		box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+	}
+
+	@media (max-width: 1023px) {
+		padding: 0 28px;
+	}
+}
+
+// ── Logo (wp:image block with className "nav-logo") ──
+.wp-block-image.nav-logo {
+	margin: 0;
+
+	a {
+		display: block;
+		line-height: 0;
+	}
+}
+
+.nav-logo img {
+	height: 50px;
+	width: auto;
+	display: block;
+}
+
+// ── Center links ──
+.nav-center {
+	display: flex;
+	align-self: stretch;
+	gap: 2px;
+	list-style: none;
+
+	> li {
+		font-size: var(--fs-nav);
+		font-weight: 500;
+		color: var(--text-secondary);
+		padding: 6px 13px;
+		margin-bottom: 0;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		transition: background 0.12s, color 0.12s;
+		position: relative;
+
+		// Invisible bridge keeps megamenu open while moving cursor down
+		&::after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			height: 16px;
+			background: transparent;
+			pointer-events: none;
+		}
+
+		&:hover::after {
+			pointer-events: auto;
+		}
+
+		&:hover {
+			color: var(--text-primary);
+			background: var(--bg-overlay);
+		}
+
+		&:hover .nav-dropdown {
+			display: flex;
+		}
+	}
+
+	@media (max-width: 1023px) {
+		display: none;
+	}
+}
+
+.nav-caret {
+	font-size: var(--fs-xs);
+	color: var(--text-muted);
+	transition: transform 0.12s;
+}
+
+.nav-center > li:hover .nav-caret {
+	transform: rotate(180deg);
+	color: var(--accent);
+}
+
+// ── Nav right (wp:group with className "nav-right") ──
+.nav-right {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+
+	// wp:html wrapper needs flex so the hamburger centers vertically
+	.wp-block-html {
+		display: flex;
+		align-items: center;
+	}
+}
+
+// wp:buttons wrapper inside nav-right
+nav .wp-block-buttons {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+}
+
+// ── CTA button style variations ──
+// Applied via is-style-sa-nav-ghost / is-style-sa-nav-solid
+// on wp:button blocks. Overrides theme.json link hover and WP button defaults.
+
+nav .is-style-sa-nav-solid .wp-block-button__link {
+	font-family: var(--font);
+	font-size: var(--fs-nav);
+	font-weight: 700;
+	padding: 7px 18px;
+	border: none;
+	border-radius: var(--r-sm);
+	background: var(--accent);
+	color: var(--text-on-accent);
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.12s;
+}
+
+nav .wp-block-button.is-style-sa-nav-solid {
+
+	@media (max-width: 767px) {
+		display: none;
+	}
+}
+
+nav .is-style-sa-nav-ghost .wp-block-button__link {
+	font-family: var(--font);
+	font-size: var(--fs-nav);
+	font-weight: 500;
+	padding: 7px 16px;
+	border: 1px solid var(--border-mid);
+	border-radius: var(--r-sm);
+	background: none;
+	color: var(--text-secondary);
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color 0.12s, color 0.12s;
+}
+
+nav .is-style-sa-nav-solid .wp-block-button__link:hover {
+	background: var(--accent-hover);
+	color: var(--text-on-accent) !important;
+}
+
+nav .is-style-sa-nav-ghost .wp-block-button__link:hover {
+	border-color: var(--border-hi);
+	color: var(--text-primary) !important;
+	background: none;
+}
+
+// ── Hamburger ──
+.nav-hamburger {
+	display: none;
+	margin: 0;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5px;
+	width: 36px;
+	height: 36px;
+	padding: 6px;
+	background: none;
+	border: 1px solid var(--border-mid);
+	border-radius: var(--r-sm);
+	cursor: pointer;
+
+	span {
+		display: block;
+		width: 100%;
+		height: 1.5px;
+		background: var(--text-secondary);
+		border-radius: 2px;
+	}
+
+	@media (max-width: 1023px) {
+		display: flex;
+	}
+}

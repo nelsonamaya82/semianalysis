@@ -1,0 +1,27 @@
+// Editor-canvas overrides for the SA Model Grid block.
+// Visual styles come from main.css (registered via add_editor_style).
+
+.wp-block-semianalysis-model-grid {
+	background: var(--bg-raised, #161614);
+
+	// Notice sits above the preview header.
+	.components-notice {
+		margin: 0 0 24px;
+	}
+
+	// Placeholder card image well.
+	.mc-img .sa-editor-placeholder {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 13px;
+		color: var(--text-muted, rgba(255, 255, 255, 0.35));
+	}
+
+	// Prevent the single placeholder card from stretching to fill the grid.
+	.sa-editor-placeholder-card {
+		max-width: 340px;
+	}
+}

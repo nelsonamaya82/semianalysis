@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "semianalysis/model-video",
+  "version": "1.0.0",
+  "title": "SA Model Video",
+  "category": "semianalysis",
+  "icon": "video-alt3",
+  "description": "Video walkthrough section for a model detail page.",
+  "keywords": [ "model", "video", "walkthrough" ],
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "videoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "heading": {
+      "type": "string",
+      "default": "Model walkthrough"
+    },
+    "subtext": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./build/index.js",
+  "editorStyle": "file:./build/index.css"
+}

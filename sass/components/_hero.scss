@@ -1,0 +1,147 @@
+.hero {
+	background: var(--bg-subtle);
+	border-bottom: 1px solid var(--border);
+	padding: 100px 52px 88px;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+		background-size: 60px 60px;
+		mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+		-webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+		pointer-events: none;
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: -120px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 600px;
+		height: 400px;
+		background: radial-gradient(ellipse, rgba(247, 176, 65, 0.07) 0%, transparent 65%);
+		pointer-events: none;
+	}
+
+	@media (max-width: 1023px) {
+		padding: 64px 28px 56px;
+	}
+
+	@media (max-width: 639px) {
+		padding: 48px 20px 40px;
+
+		h1 {
+			font-size: var(--fs-h1);
+			letter-spacing: -0.025em;
+		}
+	}
+}
+
+.hero-inner {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 1px solid var(--border-mid);
+	border-radius: 20px;
+	padding: 5px 16px;
+	margin-bottom: 36px;
+	font-size: var(--fs-nav);
+	font-weight: 500;
+	color: var(--text-secondary);
+	letter-spacing: 0.02em;
+
+	&::before {
+		content: "";
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--accent);
+		flex-shrink: 0;
+	}
+}
+
+.hero h1 {
+	font-size: var(--fs-hero);
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -0.038em;
+	max-width: 840px;
+	margin: 0 auto 24px;
+	color: var(--text-primary);
+
+	em {
+		font-style: normal;
+		color: var(--accent);
+	}
+}
+
+.hero-sub {
+	font-size: var(--fs-body-lg);
+	font-weight: 400;
+	color: var(--text-secondary);
+	max-width: 680px;
+	margin: 0 auto 44px;
+	line-height: 1.75;
+
+	@media (max-width: 639px) {
+		font-size: var(--fs-body-md);
+		margin-bottom: 28px;
+	}
+}
+
+.hero-ctas {
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+	margin-bottom: 72px;
+
+	@media (max-width: 639px) {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+.hero-image-wrap {
+	max-width: 960px;
+	margin: 0 auto;
+
+	.wp-block-image {
+		margin: 0;
+	}
+
+	img {
+		border-radius: 20px;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+}
+
+.hero-image-plate {
+	background: var(--bg-raised);
+	border: 1px solid var(--border-mid);
+	border-radius: var(--r-2xl);
+	height: 380px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	overflow: hidden;
+}
+
+// Reset Gutenberg block gap so hero child spacing
+// is controlled by our own margins.
+.hero-inner > * {
+	margin-block-start: 0 !important;
+}

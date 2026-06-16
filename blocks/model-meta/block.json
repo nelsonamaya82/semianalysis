@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "semianalysis/model-meta",
+  "version": "1.0.0",
+  "title": "SA Model Meta",
+  "category": "semianalysis",
+  "icon": "info",
+  "description": "Server-rendered ACF meta pills for the current sa-model post (update cadence, data range, customers tracked, license type).",
+  "keywords": [ "model", "meta", "pills", "acf" ],
+  "supports": {
+    "html": false
+  },
+  "usesContext": [ "postId", "postType" ],
+  "render": "file:./render.php",
+  "editorScript": "file:./build/index.js"
+}

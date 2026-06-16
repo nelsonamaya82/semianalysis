@@ -1,0 +1,288 @@
+@use "../tokens" as *;
+
+// ── Model grid ──
+.model-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+
+	@media (max-width: 1023px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@media (max-width: 639px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+// ── Model card ──
+.model-card {
+	background: var(--bg-overlay);
+	border: 1px solid var(--border);
+	border-radius: var(--r-xl);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	text-decoration: none;
+	transition: border-color 0.15s, transform 0.15s;
+
+	&:hover {
+		border-color: var(--border-mid);
+		transform: translateY(-2px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+		border-color: var(--border-mid);
+		transform: translateY(-2px);
+	}
+}
+
+.mc-img {
+	width: 100%;
+	height: 175px;
+	background: var(--bg-raised);
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+	overflow: hidden;
+	position: relative;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.mc-img-placeholder {
+	width: 100%;
+	height: 100%;
+	background: var(--bg-raised);
+}
+
+.mc-bars {
+	display: flex;
+	align-items: flex-end;
+	gap: 3px;
+}
+
+.mc-b {
+	border-radius: 2px 2px 0 0;
+	width: 10px;
+}
+
+.mc-line {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	padding: 20px;
+}
+
+.mc-body {
+	padding: 16px 18px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+}
+
+.mc-tag,
+.tool-tag {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	background: var(--bg-base);
+	border: 1px solid var(--border);
+	padding: 2px 8px;
+	border-radius: var(--r-xs);
+	width: fit-content;
+}
+
+// ── Category tag color modifiers ──
+.tool-tag--accelerators {
+	color: var(--accent);
+	background: rgba(247, 176, 65, 0.1);
+	border-color: rgba(247, 176, 65, 0.2);
+}
+
+.tool-tag--cloud-economics {
+	color: var(--secondary);
+	background: rgba(11, 134, 209, 0.1);
+	border-color: rgba(11, 134, 209, 0.18);
+}
+
+.tool-tag--infrastructure,
+.tool-tag--free {
+	color: var(--teal);
+	background: rgba(46, 173, 142, 0.1);
+	border-color: rgba(46, 173, 142, 0.2);
+}
+
+.tool-tag--semiconductors {
+	color: var(--coral);
+	background: rgba(224, 99, 71, 0.1);
+	border-color: rgba(224, 99, 71, 0.2);
+}
+
+.tool-tag--networking {
+	color: var(--purple);
+	background: rgba(167, 139, 250, 0.1);
+	border-color: rgba(167, 139, 250, 0.2);
+}
+
+.mc-title {
+	font-size: var(--fs-card-title);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	color: var(--text-primary);
+}
+
+.mc-desc {
+	font-size: var(--fs-body-sm);
+	color: var(--text-secondary);
+	line-height: 1.6;
+	flex: 1;
+}
+
+.mc-foot {
+	padding-top: 12px;
+	border-top: 1px solid var(--border);
+	display: flex;
+	justify-content: flex-end;
+}
+
+// ── Model overflow card ──
+.model-more {
+	background: var(--bg-overlay);
+	border: 1px dashed var(--border-mid);
+	border-radius: var(--r-xl);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 4px;
+	min-height: 175px;
+	text-decoration: none;
+	transition: border-color 0.15s;
+	padding: 24px;
+
+	&:hover {
+		border-color: rgba(247, 176, 65, 0.3);
+	}
+}
+
+.model-more-n {
+	font-size: var(--fs-h1);
+	font-weight: 700;
+	letter-spacing: -0.05em;
+	color: var(--accent);
+}
+
+.model-more-label {
+	font-size: var(--fs-body);
+	font-weight: 500;
+	color: var(--text-secondary);
+}
+
+.model-more-names {
+	font-size: var(--fs-body-sm);
+	color: var(--text-muted);
+	text-align: center;
+	line-height: 1.5;
+	margin-top: 4px;
+}
+
+.model-more-cta {
+	font-size: var(--fs-body);
+	font-weight: 600;
+	color: var(--accent);
+	margin-top: 8px;
+	background-image: linear-gradient(currentcolor, currentcolor);
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 0% 1px;
+	transition: background-size 0.25s ease;
+}
+
+.model-more:hover .model-more-cta {
+	background-size: 100% 1px;
+}
+
+
+// ── Related model card (sidebar) ──
+.related-model-card {
+	display: grid;
+	grid-template-columns: 48px 1fr;
+	gap: 12px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--border);
+	align-items: flex-start;
+	text-decoration: none;
+	transition: opacity 0.12s;
+
+	&:last-child {
+		border-bottom: none;
+	}
+
+	&:hover {
+		opacity: 0.8;
+	}
+}
+
+.rmc-thumb {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--r-sm);
+	background: var(--bg-overlay);
+	border: 1px solid var(--border);
+	flex-shrink: 0;
+	overflow: hidden;
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+}
+
+.rmc-title {
+	font-size: var(--fs-body);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	color: var(--text-primary);
+	margin-bottom: 3px;
+}
+
+.rmc-meta {
+	font-size: var(--fs-sm);
+	color: var(--text-muted);
+	font-weight: 500;
+}
+
+// ── Sidebar card wrapper ──
+.sidebar-card {
+	background: var(--bg-overlay);
+	border: 1px solid var(--border);
+	border-radius: var(--r-xl);
+	padding: 20px 18px;
+}
+
+.sidebar-card-label {
+	font-size: var(--fs-xs);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 12px;
+}

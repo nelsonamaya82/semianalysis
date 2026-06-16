@@ -1,0 +1,29 @@
+@media (prefers-reduced-motion: reduce) {
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.model-card:hover,
+	.tool-card:hover,
+	.model-more:hover,
+	.btn-hero-primary:hover,
+	.btn-subscribe:hover {
+		transform: none !important;
+	}
+
+	.sec-link,
+	.model-more-cta {
+		background-size: 0% 1px !important;
+	}
+
+	.sec-link:hover,
+	.model-more:hover .model-more-cta {
+		background-size: 0% 1px !important;
+	}
+}

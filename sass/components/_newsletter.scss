@@ -1,0 +1,52 @@
+.nl-band {
+	background: var(--bg-raised);
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
+	padding: 72px 52px;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+
+	&::before {
+		content: "";
+		position: absolute;
+		bottom: -60px;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 500px;
+		height: 300px;
+		background: radial-gradient(ellipse, rgba(247, 176, 65, 0.06) 0%, transparent 70%);
+		pointer-events: none;
+	}
+
+	h2 {
+		font-size: var(--fs-h2);
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		color: var(--text-primary);
+		margin-bottom: 10px;
+		position: relative;
+	}
+
+	p {
+		font-size: var(--fs-body-md);
+		color: var(--text-secondary);
+		line-height: 1.7;
+		max-width: 440px;
+		margin-left: auto;
+		margin-right: auto;
+		position: relative;
+	}
+
+	@media (max-width: 1023px) {
+		padding: 56px 28px;
+	}
+
+	@media (max-width: 639px) {
+		padding: 44px 20px;
+
+		h2 {
+			font-size: var(--fs-h3);
+		}
+	}
+}

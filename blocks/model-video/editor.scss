@@ -1,0 +1,21 @@
+.wp-block-semianalysis-model-video {
+  .video-section {
+    background: #141412;
+    border: 1px dashed rgba(247, 176, 65, 0.3);
+    padding: 40px;
+    border-radius: 8px;
+  }
+
+  .video-placeholder {
+    background: #1a1a17;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    aspect-ratio: 16 / 7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+}

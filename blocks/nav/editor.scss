@@ -1,0 +1,10 @@
+// In the editor canvas the megamenu uses position:fixed which escapes the iframe.
+// Override to absolute so it stays within the nav preview.
+.editor-styles-wrapper .wp-block-semianalysis-site-nav {
+	position: relative !important;
+
+	.nav-dropdown {
+		position: absolute !important;
+		top: 76px !important;
+	}
+}

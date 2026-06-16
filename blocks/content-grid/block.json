@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "semianalysis/content-grid",
+  "version": "1.0.0",
+  "title": "SA Content Grid",
+  "category": "semianalysis",
+  "icon": "grid-view",
+  "description": "Live grid of CPT cards — select any post type in the sidebar.",
+  "keywords": [ "grid", "cards", "models", "tools", "cpt" ],
+  "supports": {
+    "align": [ "full" ],
+    "html": false
+  },
+  "attributes": {
+    "postType": {
+      "type": "string",
+      "default": "sa-model"
+    },
+    "cardCount": {
+      "type": "integer",
+      "default": 4
+    },
+    "showOverflowCard": {
+      "type": "boolean",
+      "default": true
+    },
+    "overflowText": {
+      "type": "string",
+      "default": "including Memory, Energy, Foundry,\nTokenomics and more"
+    },
+    "sectionEyebrow": {
+      "type": "string",
+      "default": "Institutional suite"
+    },
+    "sectionHeading": {
+      "type": "string",
+      "default": "Industry models"
+    },
+    "sectionSub": {
+      "type": "string",
+      "default": "Quantitative data models covering every layer of the AI and semiconductor stack — updated monthly and built for institutional decision-making."
+    },
+    "seeAllUrl": {
+      "type": "string",
+      "default": "#"
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./build/index.js",
+  "editorStyle": "file:./build/index.css"
+}

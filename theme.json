@@ -1,0 +1,171 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "bg-base",        "color": "#0E0E0D",  "name": "Background Base" },
+        { "slug": "bg-raised",      "color": "#161614",  "name": "Background Raised" },
+        { "slug": "bg-overlay",     "color": "#1E1E1B",  "name": "Background Overlay" },
+        { "slug": "bg-subtle",      "color": "#121210",  "name": "Background Subtle" },
+        { "slug": "border-default", "color": "#131311",  "name": "Border Default" },
+        { "slug": "accent",         "color": "#F7B041",  "name": "Accent" },
+        { "slug": "accent-hover",   "color": "#f9bc5a",  "name": "Accent Hover" },
+        { "slug": "accent-dim",     "color": "#281c07",  "name": "Accent Dim" },
+        { "slug": "accent-border",  "color": "#3a2808",  "name": "Accent Border" },
+        { "slug": "secondary",      "color": "#0B86D1",  "name": "Secondary" },
+        { "slug": "teal",           "color": "#2EAD8E",  "name": "Teal" },
+        { "slug": "coral",          "color": "#E06347",  "name": "Coral" },
+        { "slug": "text-primary",   "color": "#F0F0EE",  "name": "Text Primary" },
+        { "slug": "text-secondary", "color": "#9A9A94",  "name": "Text Secondary" },
+        { "slug": "text-muted",     "color": "#808080",  "name": "Text Muted" },
+        { "slug": "text-on-accent", "color": "#0E0E0D",  "name": "Text On Accent" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "outfit",
+          "name": "Outfit",
+          "fontFamily": "'Outfit', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Outfit",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/outfit-latin.woff2" ],
+              "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+            },
+            {
+              "fontFamily": "Outfit",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [ "file:./assets/fonts/outfit-latin-ext.woff2" ],
+              "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs",         "size": "10px", "name": "XS" },
+        { "slug": "sm",         "size": "11px", "name": "SM" },
+        { "slug": "nav",        "size": "14px", "name": "Nav" },
+        { "slug": "body-sm",    "size": "13px", "name": "Body SM" },
+        { "slug": "body",       "size": "14px", "name": "Body" },
+        { "slug": "body-md",    "size": "16px", "name": "Body MD" },
+        { "slug": "body-lg",    "size": "18px", "name": "Body LG" },
+        { "slug": "card-title", "size": "15px", "name": "Card Title" },
+        { "slug": "h4",         "size": "19px", "name": "H4" },
+        { "slug": "h3",         "size": "22px", "name": "H3" },
+        { "slug": "h2",         "size": "28px", "name": "H2" },
+        { "slug": "h1",         "size": "38px", "name": "H1" },
+        { "slug": "hero",       "size": "62px", "name": "Hero" },
+        { "slug": "stat",       "size": "28px", "name": "Stat" }
+      ],
+      "customFontSize": true
+    },
+    "spacing": {
+      "spacingSizes": [
+        { "slug": "sp-1",  "size": "4px",  "name": "SP 1" },
+        { "slug": "sp-2",  "size": "8px",  "name": "SP 2" },
+        { "slug": "sp-3",  "size": "12px", "name": "SP 3" },
+        { "slug": "sp-4",  "size": "16px", "name": "SP 4" },
+        { "slug": "sp-5",  "size": "20px", "name": "SP 5" },
+        { "slug": "sp-6",  "size": "24px", "name": "SP 6" },
+        { "slug": "sp-8",  "size": "32px", "name": "SP 8" },
+        { "slug": "sp-10", "size": "40px", "name": "SP 10" },
+        { "slug": "sp-12", "size": "48px", "name": "SP 12" },
+        { "slug": "sp-16", "size": "64px", "name": "SP 16" }
+      ],
+      "units": [ "px", "em", "rem", "%", "vw", "vh" ]
+    },
+    "border": {
+      "radius": true,
+      "color": true,
+      "width": true
+    },
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1180px"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#0E0E0D",
+      "text": "#F0F0EE"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--outfit)",
+      "fontSize": "14px",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "#F0F0EE"
+        },
+        ":hover": {
+          "color": {
+            "text": "#F7B041"
+          }
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h1)",
+          "fontWeight": "700",
+          "lineHeight": "1.1",
+          "letterSpacing": "-0.03em"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h2)",
+          "fontWeight": "700",
+          "lineHeight": "1.2",
+          "letterSpacing": "-0.025em"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h3)",
+          "fontWeight": "700",
+          "lineHeight": "1.25",
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--h4)",
+          "fontWeight": "700",
+          "letterSpacing": "-0.02em"
+        }
+      }
+    }
+  },
+  "customTemplates": [
+    {
+      "name": "single-sa-model",
+      "title": "Single Model",
+      "postTypes": [ "sa-model" ]
+    }
+  ],
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
+  ]
+}

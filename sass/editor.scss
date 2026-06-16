@@ -1,0 +1,30 @@
+@use "tokens" as *;
+
+.editor-styles-wrapper {
+	background-color: $bg-base;
+	color: $text-primary;
+	font-family: $font;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4 {
+	color: $text-primary;
+}
+
+.editor-styles-wrapper .block-editor-block-list__layout {
+	background-color: $bg-base;
+}
+
+.editor-styles-wrapper p,
+.editor-styles-wrapper li,
+.editor-styles-wrapper span {
+	color: $text-primary;
+}
+
+// Stats pattern: override the broad p/span rule
+// so the accent number color shows.
+.editor-styles-wrapper .stat-n {
+	color: $accent;
+}

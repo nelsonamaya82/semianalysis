@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "semianalysis/latest-research",
+  "version": "1.0.0",
+  "title": "SA Latest Research",
+  "category": "semianalysis",
+  "icon": "book-alt",
+  "description": "Manually curated research section with featured article and article list.",
+  "keywords": [ "research", "articles", "deep dives" ],
+  "supports": {
+    "align": [ "full" ],
+    "html": false
+  },
+  "attributes": {
+    "sectionEyebrow": {
+      "type": "string",
+      "default": "Latest research"
+    },
+    "sectionHeading": {
+      "type": "string",
+      "default": "Deep dives"
+    },
+    "exploreUrl": {
+      "type": "string",
+      "default": "#"
+    },
+    "featuredArticle": {
+      "type": "object",
+      "default": {
+        "imageUrl": "",
+        "imageId": 0,
+        "imageAlt": "",
+        "tag": "",
+        "title": "",
+        "titleUrl": "#",
+        "excerpt": ""
+      }
+    },
+    "articleList": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "editorScript": "file:./build/index.js",
+  "editorStyle": "file:./build/index.css"
+}

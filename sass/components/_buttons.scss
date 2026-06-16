@@ -1,0 +1,127 @@
+@use "../tokens" as *;
+
+// ── Hero CTAs — Button block style variations ──
+.wp-block-button {
+
+	&.is-style-sa-outline .wp-block-button__link {
+		font-family: var(--font);
+		font-size: var(--fs-body-md);
+		font-weight: 500;
+		padding: 14px 32px;
+		border-radius: var(--r-md) !important;
+		background-color: transparent !important;
+		color: var(--text-secondary) !important;
+		border: 1px solid var(--border-mid) !important;
+		transition: border-color 0.12s, color 0.12s;
+
+		@media (max-width: 639px) {
+			text-align: center;
+		}
+	}
+
+	&.is-style-sa-primary .wp-block-button__link {
+		font-family: var(--font);
+		font-size: var(--fs-body-md);
+		font-weight: 700;
+		padding: 14px 32px;
+		border-radius: var(--r-md) !important;
+		background-color: var(--accent) !important;
+		color: var(--text-on-accent) !important;
+		border: none !important;
+		transition: background 0.12s, transform 0.12s;
+		letter-spacing: -0.01em;
+
+		@media (max-width: 639px) {
+			text-align: center;
+		}
+	}
+
+	&.is-style-sa-outline .wp-block-button__link:hover {
+		border-color: var(--border-hi) !important;
+		color: var(--text-primary) !important;
+	}
+
+	&.is-style-sa-primary .wp-block-button__link:hover {
+		background-color: var(--accent-hover) !important;
+		color: var(--text-on-accent) !important;
+		transform: translateY(-1px);
+	}
+}
+
+// ── Shared card CTA ──
+.btn-read-more {
+	font-family: var(--font);
+	font-size: var(--fs-body-sm);
+	font-weight: 600;
+	color: var(--accent);
+	padding: 5px 12px;
+	border: 1px solid var(--accent-border);
+	border-radius: var(--r-sm);
+	background: var(--accent-dim);
+	cursor: pointer;
+	transition: color 0.15s, background 0.15s, border-color 0.15s;
+
+	&:hover,
+	.model-card:hover &,
+	.tool-card:hover & {
+		color: var(--text-on-accent);
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+}
+
+// ── Subscribe ──
+.btn-subscribe {
+	font-family: var(--font);
+	font-size: var(--fs-body-md);
+	font-weight: 700;
+	padding: 14px 40px;
+	border-radius: var(--r-md);
+	background: var(--accent);
+	color: var(--text-on-accent);
+	border: none;
+	cursor: pointer;
+	transition: background 0.12s, transform 0.12s;
+	position: relative;
+	letter-spacing: -0.01em;
+
+	&:hover {
+		background: var(--accent-hover);
+		transform: translateY(-1px);
+	}
+}
+
+// ── Pricing buttons ──
+.btn-p {
+	font-family: var(--font);
+	font-size: var(--fs-body);
+	font-weight: 600;
+	padding: 11px;
+	border-radius: var(--r-md);
+	cursor: pointer;
+	text-align: center;
+	width: 100%;
+	transition: all 0.12s;
+}
+
+.btn-p-ghost {
+	background: none;
+	border: 1px solid var(--border-mid);
+	color: var(--text-primary);
+
+	&:hover {
+		border-color: var(--border-hi);
+		background: var(--bg-raised);
+	}
+}
+
+.btn-p-accent {
+	background: var(--accent);
+	border: none;
+	color: var(--text-on-accent);
+	font-weight: 700;
+
+	&:hover {
+		background: var(--accent-hover);
+	}
+}

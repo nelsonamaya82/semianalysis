@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+vendor/
+
+# OS & editor
+.DS_Store
+*.log
+
+# Source maps
+*.css.map
+*.js.map
+
+# Compiled assets are committed — deployment has no build step
+!assets/css/*.css
+!assets/js/nav.js
+!assets/js/faq.js
+!blocks/*/build/*

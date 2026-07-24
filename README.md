@@ -1,5 +1,7 @@
 # SemiAnalysis Theme
 
+<img width="1200" height="900" alt="screenshot" src="https://github.com/user-attachments/assets/23094053-e2bd-433f-a86d-e6dd71525e07" />
+
 Custom WordPress block theme for [SemiAnalysis](https://semianalysis.com) — AI & semiconductor research.
 
 - **WordPress:** 6.5+
